@@ -1,0 +1,171 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: var(--font-open-sans), system-ui, sans-serif;
+  --font-heading: var(--font-lexend), system-ui, sans-serif;
+
+  --color-brand: #0d766e;
+  --color-brand-dark: #0d4c4b;
+  --color-brand-navy: #103b3a;
+  --color-salmon: #f0a875;
+  --color-salmon-soft: #f5c9a9;
+  --color-sky-soft: #e4f4ee;
+  --color-ink: #103b3a;
+  --color-ink-soft: #174d49;
+
+  --shadow-hard: 6px 8px 0px 0px rgba(11, 11, 16, 0.92);
+  --shadow-hard-lg: 10px 13px 0px 0px rgba(11, 11, 16, 0.92);
+  --shadow-hard-sm: 4px 5px 0px 0px rgba(11, 11, 16, 0.92);
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    /* Paleta Visuara: verde profundo, menta y acento cálido */
+    --primary: 174 70% 29%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 158 38% 43%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 150 22% 96%;
+    --muted-foreground: 160 10% 42%;
+    --accent: 27 78% 70%;
+    --accent-foreground: 173 35% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 174 70% 29%;
+    --radius: 0.5rem;
+
+    --chart-1: 174 70% 29%;
+    --chart-2: 158 38% 43%;
+    --chart-3: 27 78% 70%;
+    --chart-4: 145 44% 78%;
+    --chart-5: 42 85% 70%;
+
+    /* Colores de marca */
+    --brand: 174 70% 29%;
+    --brand-foreground: 0 0% 100%;
+    --ink: 173 35% 15%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 164 53% 60%;
+    --primary-foreground: 173 35% 15%;
+    --secondary: 158 38% 43%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 160 18% 17%;
+    --muted-foreground: 154 12% 70%;
+    --accent: 27 78% 70%;
+    --accent-foreground: 173 35% 15%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 164 53% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-open-sans), system-ui, sans-serif;
+    color: #173f3c;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-lexend), system-ui, sans-serif;
+    color: #173f3c;
+    letter-spacing: -0.01em;
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@layer utilities {
+  .hero-grain {
+    background-image: radial-gradient(circle, rgba(23, 63, 60, 0.14) 0.7px, transparent 0.8px);
+    background-size: 17px 17px;
+    mask-image: linear-gradient(90deg, transparent 8%, black 58%, black);
+  }
+
+  /* Gradientes animados sutiles para fondos */
+  .gradient-animate {
+    background-size: 200% 200%;
+    animation: gradientShift 8s ease infinite;
+  }
+
+  /* Sombras personalizadas */
+  .shadow-glow {
+    box-shadow: 0 0 40px -10px rgba(59, 141, 121, 0.24);
+  }
+
+  .shadow-glow-amber {
+    box-shadow: 0 0 40px -10px rgba(229, 143, 97, 0.24);
+  }
+
+  /* Tracking para botones */
+  .tracking-button {
+    letter-spacing: 0.18em;
+  }
+}
